@@ -1,0 +1,3 @@
+-- Squashed into 20260513095131_create_link_clicks.sql on 2026-08-25.
+-- This version is retained so local and production migration histories stay aligned.
+-- Original SQL is preserved in Git history at commit 04241dc.
