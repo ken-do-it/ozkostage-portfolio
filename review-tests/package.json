@@ -1,0 +1,12 @@
+{
+  "name": "ozkostage-review-tests",
+  "private": true,
+  "scripts": { "test": "node --test member-permissions.test.cjs" },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.14",
+    "next": "16.3.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "typescript": "5.9.3"
+  }
+}
