@@ -1,5 +1,11 @@
 # OzKoStage · 호주 한인 공연과 오디션
 
+[![자동화 테스트](https://github.com/ken-do-it/ozkostage-portfolio/actions/workflows/review-tests.yml/badge.svg?branch=main)](https://github.com/ken-do-it/ozkostage-portfolio/actions/workflows/review-tests.yml)
+
+[실행 기록](https://github.com/ken-do-it/ozkostage-portfolio/actions/workflows/review-tests.yml) · [로컬 실행 방법](./TESTING.ko.md)
+
+`main`에 푸시하거나 `main` 대상 풀 리퀘스트를 열거나 갱신하면 자동 실행됩니다. 수동 실행도 가능합니다. 멤버 검색과 추가 권한 8개를 메모리 DB와 Supabase 대역으로 검증합니다. 운영 인증과 전체 RLS 정책은 제외합니다.
+
 [English](./README.md) · [테스트 8개 실행](./TESTING.ko.md) · [이기진](https://github.com/ken-do-it) · [프로젝트 사례](https://kenjustdoit.com/#/project/ozkostage) · [운영 사이트](https://ozkostage.com/) · [이력서](https://kenjustdoit.com/#/resume) · [kenjustdoitkr@gmail.com](mailto:kenjustdoitkr@gmail.com)
 
 **개인 프로젝트 · 웹 서비스 운영 · 기획, 멤버 권한 설계와 운영**  

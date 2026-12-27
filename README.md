@@ -1,5 +1,11 @@
 # OzKoStage · Korean performing arts in Australia
 
+[![Review tests](https://github.com/ken-do-it/ozkostage-portfolio/actions/workflows/review-tests.yml/badge.svg?branch=main)](https://github.com/ken-do-it/ozkostage-portfolio/actions/workflows/review-tests.yml)
+
+[View runs](https://github.com/ken-do-it/ozkostage-portfolio/actions/workflows/review-tests.yml) · [Run locally](./TESTING.md)
+
+GitHub Actions runs this suite on pushes and pull requests to `main`, or manually. Eight tests cover member search and assignment with an in-memory database and Supabase test doubles. They exclude live authentication and full RLS coverage.
+
 [한국어](./README.ko.md) · [Run 8 tests](./TESTING.md) · [Kijin Lee](https://github.com/ken-do-it) · [Case study](https://kenjustdoit.com/en/#/project/ozkostage) · [Live site](https://ozkostage.com/) · [Resume](https://kenjustdoit.com/en/#/resume) · [kenjustdoitkr@gmail.com](mailto:kenjustdoitkr@gmail.com)
 
 **Personal project · Live web app · Product design, membership permissions and operations**  
