@@ -17,7 +17,11 @@ Next.js · TypeScript · Supabase · PostgreSQL
 
 [검색 권한 SQL](https://github.com/ken-do-it/ozkostage-portfolio/blob/main/supabase/schema/public-schema.snapshot.sql#L865-L894)
 
-극단에 소속되지 않은 관리자도 검색할 수 있도록 조회와 소속 변경의 조건을 분리했습니다. 검색 함수는 관리자 역할을 확인하고 결과에서 이메일을 제외합니다.
+극단 소속이 없는 운영자가 출연진을 찾을 때도 소속 확인을 거쳐 검색이 거절됐습니다. 검색은 관리자 역할만 확인하도록 바꾸고, 멤버 추가 시에는 요청자와 대상자의 소속을 계속 확인합니다.
+
+2026년 8월 4일, 검색 권한을 분리한 뒤 호출 구조도 바꿨습니다. 기존에는 서버가 로그인 사용자 확인, 역할 조회, 후보 검색을 차례로 요청했습니다. 변경 후에는 검색 API가 `search_member_candidates`를 한 번 호출합니다. 함수 안에서 요청자의 역할을 확인하고 후보를 최대 5명까지 반환합니다. 호출 횟수는 코드에서 확인했으며 응답 시간 측정 기록은 없습니다.
+
+[멤버 추가 조건](./src/app/api/company/members/route.ts#L106-L139) · 관리자의 소속이 없으면 HTTP 400, 대상자가 다른 단체 소속이면 409를 반환합니다.
 
 [검색 API](https://github.com/ken-do-it/ozkostage-portfolio/blob/main/src/app/api/company/members/route.ts#L75-L100) · 이메일은 정확히 일치할 때만 검색하며, 결과에는 ID·이름·프로필 이미지 주소만 포함합니다.
 

@@ -17,7 +17,11 @@ My time on stage with a Korean theatre group in Sydney inspired me to design thi
 
 [Search permissions](https://github.com/ken-do-it/ozkostage-portfolio/blob/main/supabase/schema/public-schema.snapshot.sql#L865-L894)
 
-I separated search from membership changes so administrators could look up members without joining a company. The database function checks the caller’s role and omits email addresses from results.
+Site admins without a theatre company could not look up cast members. I made search depend on the admin role alone and kept the company checks for both the caller and the candidate when adding a member.
+
+On 4 August 2026, after separating the permission checks, I changed how the search endpoint calls Supabase. It previously fetched the signed-in user, looked up their role and searched for candidates in three separate calls. The endpoint now calls `search_member_candidates` once. The function checks the caller’s role and returns up to five candidates. I verified the call count in the code. No response-time measurements were available.
+
+[Assignment checks](./src/app/api/company/members/route.ts#L106-L139) · The API returns HTTP 400 if the admin has no company and 409 if the candidate belongs to another company.
 
 [Search API](https://github.com/ken-do-it/ozkostage-portfolio/blob/main/src/app/api/company/members/route.ts#L75-L100) · Email searches require an exact match. Results contain only an ID, a name and a profile image URL.
 
